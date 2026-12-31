@@ -24,6 +24,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_p.mk)
 
 ## Inscreen Fingerprint HAL
 TARGET_HAVE_FOD := true
+TARGET_CUSTOM_UDFPS := true
 
 ## S Pen
 TARGET_HAVE_SPEN := true
@@ -36,19 +37,12 @@ TARGET_BOOTANIMATION_HALF_RES := true
 TARGET_SCREEN_HEIGHT := 3040
 TARGET_SCREEN_WIDTH := 1440
 
-## Inherit some common Lineage stuff
-$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
-
-# Infinity
-INFINITY_BUILD_TYPE := OFFICIAL
-INFINITY_MAINTAINER := FrEeRuNnEr4EvEr
-TARGET_BUILD_VIMUSIC := true
-TARGET_SUPPORTS_QUICK_TAP := true
-WITH_GAPPS := true
-TARGET_HAS_UDFPS := true
+## Inherit some common Matrixx stuff
+WITH_GMS := true
+$(call inherit-product, vendor/matrixx/config/common_full_phone.mk)
 
 ## Device identifier, this must come after all inclusions
-PRODUCT_NAME := infinity_d2s
+PRODUCT_NAME := matrixx_d2s
 PRODUCT_DEVICE := d2s
 PRODUCT_BRAND := samsung
 PRODUCT_MODEL := SM-N975F
